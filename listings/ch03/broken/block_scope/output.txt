@@ -1,0 +1,7 @@
+error: Unknown variable
+  ┌─ src/values.gleam:7:10
+  │
+7 │   area + width
+  │          ^^^^^
+
+The name `width` is not in scope here.

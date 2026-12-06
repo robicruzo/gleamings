@@ -1,0 +1,10 @@
+warning: line 16: the category is empty
+warning: line 18: "2026-02-31" is not a valid date
+warning: line 20: "twelve" is not a valid amount
+2026-02-02  Salary              3,200.00
+2026-02-03  Rent               -1,150.00
+2026-02-04  Groceries             -92.10
+2026-02-06  Concert tickets       -75.00
+2026-02-10  Train pass           -120.00
+2026-02-14  Flowers, roses        -35.00
+2026-02-25  Groceries             -58.75

@@ -1,0 +1,9 @@
+error: Incorrect arity
+  ┌─ src/errors.gleam:4:3
+  │
+4 │   string.append(string.uppercase(text))
+  │   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected 2 arguments, got 1
+
+This call accepts these additional labelled arguments:
+
+  - suffix

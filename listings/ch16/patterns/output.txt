@@ -1,0 +1,4 @@
+squares: [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
+the: 4, cat: 2
+finished: ["fast", "medium"], too late: 1
+pipeline: ["#4", "#16", "#36"]

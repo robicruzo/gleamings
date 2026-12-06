@@ -1,0 +1,9 @@
+
+assert test/roman_test.gleam:9
+ test: roman_test.one_is_i_test
+ code: assert roman.to_roman(1) == "I"
+ left: ""
+right: "I"
+ info: Assertion failed.
+
+0 passed, 1 failures

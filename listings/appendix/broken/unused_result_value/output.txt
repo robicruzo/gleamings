@@ -1,0 +1,16 @@
+error: Type mismatch
+   ┌─ src/errors.gleam:10:3
+   │
+10 │   total(prices)
+   │   ^^^^^^^^^^^^^
+
+The type of this returned value doesn't match the return type
+annotation of this function.
+
+Expected type:
+
+    Nil
+
+Found type:
+
+    Int

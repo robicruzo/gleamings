@@ -1,0 +1,24 @@
+error: Type mismatch
+  ┌─ src/errors.gleam:2:5
+  │
+2 │   { a + b } /. 2.0
+  │     ^^^^^
+
+The /. operator expects arguments of this type:
+
+    Float
+
+But this argument has this type:
+
+    Int
+
+Hint: The / operator can be used with Ints
+
+
+error: Type mismatch
+  ┌─ src/errors.gleam:2:7
+  │
+2 │   { a + b } /. 2.0
+  │       ^ Use +. instead
+
+The + operator can only be used on Ints.

@@ -1,0 +1,13 @@
+error: Type mismatch
+   ┌─ src/guessing_game.gleam:13:20
+   │
+13 │   case int.compare(guess, secret) {
+   │                    ^^^^^
+
+Expected type:
+
+    Int
+
+Found type:
+
+    String

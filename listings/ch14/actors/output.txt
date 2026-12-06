@@ -1,0 +1,6 @@
+counter: 10
+before: [ language otp ]
+after:  [ language ]
+ana sees: ben joined
+ana sees: ben: hi ana!
+ana sees: ben left

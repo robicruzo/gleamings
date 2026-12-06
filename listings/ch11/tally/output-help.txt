@@ -1,0 +1,7 @@
+tally: summarise a CSV file of transactions
+
+Usage:
+  tally summary <file>          totals by category
+  tally top <file> [count]      the biggest expenses (default 5)
+  tally month <file> <YYYY-MM>  every transaction in one month
+  tally help                    show this message

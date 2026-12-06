@@ -1,0 +1,13 @@
+error: Type mismatch
+  ┌─ src/hello_beam.gleam:5:29
+  │
+5 │   io.println("You have " <> count <> " new messages")
+  │                             ^^^^^
+
+The <> operator expects arguments of this type:
+
+    String
+
+But this argument has this type:
+
+    Int

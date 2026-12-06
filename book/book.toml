@@ -1,0 +1,23 @@
+[book]
+title = "Gleamings: Functional Programming on the BEAM"
+description = "A project-driven book that teaches Gleam, functional programming, and the BEAM to people who already know how to program."
+language = "en"
+src = "src"
+
+[build]
+build-dir = "build"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+additional-css = ["theme/gleamings.css"]
+additional-js = ["theme/gleamings.js"]
+smart-punctuation = true
+
+[output.html.fold]
+enable = true
+level = 1
+
+[output.html.search]
+enable = true

@@ -1,0 +1,6 @@
+warning: line 16: the category is empty
+warning: line 18: "2026-02-31" is not a valid date
+warning: line 20: "twelve" is not a valid amount
+2026-01-03  Rent               -1,150.00
+2026-02-03  Rent               -1,150.00
+2026-01-09  Train pass           -120.00

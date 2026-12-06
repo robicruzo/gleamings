@@ -1,0 +1,21 @@
+date,description,category,amount
+2026-01-02,Salary,income,3200.00
+2026-01-03,Rent,housing,-1150.00
+2026-01-03,"Coffee, large",food,-4.50
+2026-01-05,Groceries,food,-86.20
+2026-01-09,Train pass,transport,-120.00
+2026-01-12,Cinema,fun,-14.00
+2026-01-15,Groceries,food,-71.35
+2026-01-20,Freelance gig,income,450.00
+2026-01-21,Bike repair,transport,-60
+2026-01-28,Dinner out,food,-48.90
+2026-02-02,Salary,income,3200.00
+2026-02-03,Rent,housing,-1150.00
+2026-02-04,Groceries,food,-92.10
+2026-02-06,Concert tickets,fun,-75.00
+2026-02-07,Mystery charge,,-19.99
+2026-02-10,Train pass,transport,-120.00
+2026-02-31,Groceries,food,-64.00
+2026-02-14,"Flowers, roses",fun,-35.00
+2026-02-18,Book,fun,twelve
+2026-02-25,Groceries,food,-58.75

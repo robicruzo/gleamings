@@ -1,0 +1,15 @@
+error: Inexhaustive patterns
+  ┌─ src/hello_beam.gleam:2:3
+  │  
+2 │ ╭   case answer {
+3 │ │     Ok(0) -> "zero"
+4 │ │     Ok(_) -> "some number"
+5 │ │   }
+  │ ╰───^
+
+This case expression does not have a pattern for all possible values. If it
+is run on one of the values without a pattern then it will crash.
+
+The missing patterns are:
+
+    Error(_)

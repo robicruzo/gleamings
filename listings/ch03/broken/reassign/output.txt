@@ -1,0 +1,9 @@
+error: Syntax error
+  ┌─ src/values.gleam:3:9
+  │
+3 │   total = total + 1
+  │         ^ There must be a 'let' to bind variable to value
+
+See: https://tour.gleam.run/basics/assignments/
+
+Hint: Use let for binding.

@@ -1,0 +1,27 @@
+The answer is 42
+Counter: 15
+Sum of squares from 100,000 processes: 333338333350000
+the worker crashed, but we're still running
+=CRASH REPORT==== 5-Dec-2026::23:01:21.652194 ===
+  crasher:
+    initial call: monitoring:'-watch_a_crash/0-anonymous-0-'/0
+    pid: <0.100085.0>
+    registered_name: []
+    exception error: #{function => <<"watch_a_crash">>,line => 8,
+                       message => <<"something went badly wrong">>,
+                       module => <<"monitoring">>,
+                       file => <<"src/monitoring.gleam">>,
+                       gleam_error => panic}
+      in function  monitoring:'-watch_a_crash/0-anonymous-0-'/0 (src/monitoring.gleam:8)
+    ancestors: [<0.82.0>]
+    message_queue_len: 0
+    messages: []
+    links: []
+    dictionary: []
+    trap_exit: false
+    status: running
+    heap_size: 233
+    stack_size: 29
+    reductions: 234
+  neighbours:
+

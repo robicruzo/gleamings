@@ -1,0 +1,13 @@
+error: Type mismatch
+  ┌─ src/errors.gleam:5:3
+  │
+5 │   number * 2
+  │   ^^^^^^
+
+The * operator expects arguments of this type:
+
+    Int
+
+But this argument has this type:
+
+    Result(Int, Nil)

@@ -1,0 +1,14 @@
+warning: line 16: the category is empty
+warning: line 18: "2026-02-31" is not a valid date
+warning: line 20: "twelve" is not a valid amount
+17 transactions
+
+housing          -2,300.00
+food               -361.80
+transport          -300.00
+fun                -124.00
+income            6,850.00
+--------------------------
+income            6,850.00
+spending         -3,085.80
+net               3,764.20

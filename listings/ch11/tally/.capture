@@ -1,0 +1,6 @@
+output-summary.txt|summary data/transactions.csv
+output-top.txt|top data/transactions.csv 3
+output-month.txt|month data/transactions.csv 2026-02
+output-help.txt|
+output-bad.txt|tops data/transactions.csv
+output-missing.txt|summary nope.csv

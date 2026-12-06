@@ -1,0 +1,14 @@
+error: Unknown record field
+  ┌─ src/errors.gleam:6:21
+  │
+6 │   "Hello, " <> user.username
+  │                     ^^^^^^^^ Did you mean `name`?
+
+The value being accessed has this type:
+
+    User
+
+It has these accessible fields:
+
+    .email
+    .name

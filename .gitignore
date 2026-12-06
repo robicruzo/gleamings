@@ -1,0 +1,12 @@
+# Gleam build output, everywhere
+build/
+erl_crash.dump
+*.beam
+*.ez
+
+# Data written by running the listings
+listings/ch17/linkly/links.db
+
+# Local tooling
+.claude/
+.DS_Store

@@ -1,0 +1,175 @@
+/* Gleamings: small additions on top of the default mdbook theme. */
+
+:root {
+  --gl-accent: #ffaff3;        /* Gleam pink */
+  --gl-accent-strong: #c2389f;
+  --gl-ok: #2e7d32;
+  --gl-warn: #b26a00;
+  --gl-bad: #c62828;
+  --gl-box-bg: rgba(255, 175, 243, 0.10);
+  --gl-box-border: rgba(194, 56, 159, 0.45);
+}
+
+.navy, .coal, .ayu {
+  --gl-box-bg: rgba(255, 175, 243, 0.07);
+  --gl-box-border: rgba(255, 175, 243, 0.35);
+  --gl-accent-strong: #ffaff3;
+}
+
+/* ---------- Code block markers (like the Rust book's Ferris) ------------- */
+
+pre:has(> code.does_not_compile),
+pre:has(> code.panics),
+pre:has(> code.not_idiomatic) {
+  position: relative;
+  padding-top: 2.1em;
+}
+
+pre:has(> code.does_not_compile)::before,
+pre:has(> code.panics)::before,
+pre:has(> code.not_idiomatic)::before {
+  position: absolute;
+  top: 0.35em;
+  left: 0.8em;
+  font-size: 0.75em;
+  font-weight: 700;
+  font-family: var(--mono-font, monospace);
+  letter-spacing: 0.02em;
+}
+
+pre:has(> code.does_not_compile) { border-left: 4px solid var(--gl-bad); }
+pre:has(> code.does_not_compile)::before {
+  content: "✗ This code does not compile";
+  color: var(--gl-bad);
+}
+
+pre:has(> code.panics) { border-left: 4px solid var(--gl-warn); }
+pre:has(> code.panics)::before {
+  content: "💥 This code compiles but crashes when run";
+  color: var(--gl-warn);
+}
+
+pre:has(> code.not_idiomatic) { border-left: 4px solid var(--gl-warn); }
+pre:has(> code.not_idiomatic)::before {
+  content: "⚠ Works, but not how we'd write it";
+  color: var(--gl-warn);
+}
+
+/* Listing captions: <span class="caption">Listing 2-1: ...</span> */
+.caption {
+  display: block;
+  margin: -0.6em 0 1.4em;
+  font-size: 0.9em;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.filename {
+  display: block;
+  margin: 1.2em 0 -0.6em;
+  font-family: var(--mono-font, monospace);
+  font-size: 0.85em;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+/* ---------- Callout boxes ------------------------------------------------ */
+
+.box {
+  border: 1px solid var(--gl-box-border);
+  border-left-width: 5px;
+  background: var(--gl-box-bg);
+  border-radius: 6px;
+  padding: 0.2em 1.1em;
+  margin: 1.4em 0;
+}
+
+.box > p:first-child strong:first-child {
+  color: var(--gl-accent-strong);
+}
+
+/* ---------- Predict-the-output questions --------------------------------- */
+
+details.predict {
+  border: 1px dashed var(--gl-box-border);
+  border-radius: 6px;
+  padding: 0.6em 1em;
+  margin: 1.2em 0;
+}
+
+details.predict > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+details.predict > summary::before {
+  content: "🤔 ";
+}
+
+details.predict[open] > summary {
+  margin-bottom: 0.6em;
+}
+
+details.predict .answer-label {
+  font-weight: 700;
+  color: var(--gl-ok);
+}
+
+/* ---------- Skill map ---------------------------------------------------- */
+
+.skill-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.skill-table td {
+  vertical-align: middle;
+}
+
+.skill-picker {
+  display: inline-flex;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.skill-picker button {
+  width: 1.9em;
+  height: 1.9em;
+  border: 1px solid var(--gl-box-border);
+  background: transparent;
+  color: var(--fg);
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--mono-font, monospace);
+  font-size: 0.85em;
+}
+
+.skill-picker button.on {
+  background: var(--gl-accent);
+  color: #1d1d1d;
+  font-weight: 700;
+}
+
+.skill-bar {
+  font-family: var(--mono-font, monospace);
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.skill-overall {
+  font-family: var(--mono-font, monospace);
+  font-size: 1.05em;
+  padding: 0.8em 1em;
+  border-radius: 6px;
+  background: var(--gl-box-bg);
+  border: 1px solid var(--gl-box-border);
+}
+
+.skill-check {
+  margin: 0.4em 0;
+}
+
+.skill-check .label {
+  display: inline-block;
+  min-width: 15em;
+}

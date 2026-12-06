@@ -1,0 +1,33 @@
+error: Type mismatch
+   ┌─ src/errors.gleam:10:3
+   │
+10 │   use age <- result.try(int.parse(text))
+   │   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The type of this returned value doesn't match the return type
+annotation of this function.
+
+Expected type:
+
+    Result(Int, SignupError)
+
+Found type:
+
+    Result(Int, Nil)
+
+error: Type mismatch
+   ┌─ src/errors.gleam:11:3
+   │  
+11 │ ╭   case age < 13 {
+12 │ │     True -> Error(TooYoung(age))
+13 │ │     False -> Ok(age)
+14 │ │   }
+   │ ╰───^
+
+Expected type:
+
+    Result(Int, Nil)
+
+Found type:
+
+    Result(Int, SignupError)

@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# gleamings: read the book and work through the exercises.
+#
+#   gleamings              show progress and your next exercise
+#   gleamings watch        re-check every time you save a file
+#   gleamings <N>          every exercise in chapter N, in detail
+#   gleamings list         progress only
+#   gleamings book         open the book in your browser (offline)
+#   gleamings serve        serve the book with live reload while you edit it
+#   gleamings reset <N>    throw away your work on chapter N and start over
+#   gleamings verify       (for book authors) build every listing and test every solution
+#
+# Tip: put this repository's folder on your PATH, or add an alias such as
+#   alias gleamings="$HOME/path/to/gleamings/gleamings"
+# and `gleamings book` works from anywhere, like `rustup doc --book`.
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || echo "${BASH_SOURCE[0]}")")" && pwd)"
+EXERCISES="$ROOT/exercises"
+BOOK="$ROOT/book"
+
+open_url() {
+  if command -v open >/dev/null 2>&1; then open "$1"
+  elif command -v xdg-open >/dev/null 2>&1; then xdg-open "$1" >/dev/null 2>&1 &
+  else echo "Open this file in your browser: $1"
+  fi
+}
+
+ensure_exercises() {
+  if [ ! -f "$EXERCISES/gleam.toml" ]; then
+    echo "Setting up your exercises folder..."
+    python3 "$ROOT/tools/sync_exercises.py"
+  fi
+}
+
+# Compile quietly. Show the compiler's output only when there is an error,
+# because warnings about `todo` in unfinished exercises are expected.
+build_exercises() {
+  local output
+  if ! output="$(cd "$EXERCISES" && gleam build 2>&1)"; then
+    echo "$output" | sed -n '/^error/,$p'
+    echo
+    echo "Your code doesn't compile yet. Read the error above: it usually says exactly what to fix."
+    return 1
+  fi
+}
+
+run_exercises() {
+  ensure_exercises
+  build_exercises || return 1
+  (cd "$EXERCISES" && gleam run -m gleamings -- "$@" 2>/dev/null)
+}
+
+snapshot() {
+  find "$EXERCISES/src" -name '*.gleam' -exec cat {} + 2>/dev/null | cksum
+}
+
+watch_exercises() {
+  ensure_exercises
+  local last=""
+  echo "Watching exercises/src for changes. Press Ctrl+C to stop."
+  while true; do
+    local now
+    now="$(snapshot)"
+    if [ "$now" != "$last" ]; then
+      last="$now"
+      clear
+      run_exercises || true
+    fi
+    sleep 1
+  done
+}
+
+build_book() {
+  if ! command -v mdbook >/dev/null 2>&1; then
+    echo "mdbook is not installed. Install it with: cargo install mdbook  (or: brew install mdbook)"
+    exit 1
+  fi
+  mdbook build "$BOOK" >/dev/null
+}
+
+case "${1:-}" in
+  "" | next) run_exercises ;;
+  list) run_exercises list ;;
+  watch) watch_exercises ;;
+  book)
+    if [ ! -f "$BOOK/build/index.html" ] || [ -n "$(find "$BOOK/src" "$BOOK/theme" "$ROOT/listings" -newer "$BOOK/build/index.html" -type f -print -quit 2>/dev/null)" ]; then
+      echo "Building the book..."
+      build_book
+    fi
+    open_url "$BOOK/build/index.html"
+    ;;
+  serve) mdbook serve "$BOOK" --open ;;
+  reset)
+    chapter="${2:?usage: gleamings reset <chapter number>}"
+    read -r -p "Replace your exercises for chapter $chapter with fresh stubs? [y/N] " answer
+    if [ "$answer" = "y" ] || [ "$answer" = "Y" ]; then
+      python3 "$ROOT/tools/sync_exercises.py" --chapter "$chapter"
+    fi
+    ;;
+  verify) "$ROOT/tools/verify.sh" ;;
+  -h | --help | help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *[!0-9]*)
+    echo "Unknown command: $1"
+    sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
+    exit 1
+    ;;
+  *) run_exercises "$1" ;;
+esac

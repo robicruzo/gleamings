@@ -1,0 +1,9 @@
+error: Syntax error
+  ┌─ src/functions.gleam:4:13
+  │
+4 │   let add = int.add(_, _)
+  │             ^^^^^^^^^^^^^ There is more than 1 argument hole in this function call
+
+See: https://tour.gleam.run/functions/functions/
+
+Hint: Function calls can have at most one argument hole.

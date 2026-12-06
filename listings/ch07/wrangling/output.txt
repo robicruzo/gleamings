@@ -1,0 +1,5 @@
+runner       km
+ana        38.1
+chi        21.0
+ben        15.0
+dev         5.0

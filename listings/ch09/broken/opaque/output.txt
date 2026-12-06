@@ -1,0 +1,8 @@
+error: Use of private value
+  ┌─ src/toolkit.gleam:4:20
+  │
+4 │   let fake = email.Email("definitely not an email")
+  │                    ^^^^^
+
+`toolkit/email` does define `Email`, but it is private and cannot be
+accessed by other modules.

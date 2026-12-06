@@ -1,0 +1,9 @@
+error: Unknown module
+  ┌─ src/errors.gleam:2:3
+  │
+2 │   list.map(numbers, fn(n) { n * 2 })
+  │   ^^^^
+
+No module has been found with the name `list`.
+
+Hint: Did you mean to import `gleam/list`?
