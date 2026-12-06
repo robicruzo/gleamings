@@ -22,6 +22,12 @@ pass() { printf '  \033[32mok\033[0m   %s\n' "$1"; }
 fail() { printf '  \033[31mFAIL\033[0m %s\n' "$1"; failures=$((failures + 1)); }
 
 echo "Listings"
+# Erlang's logger stamps crash reports with the current time. Replace it with
+# a fixed one so captured output doesn't change on every run.
+stable() {
+  sed -E 's/^(=[A-Z ]+REPORT==== )[0-9]+-[A-Za-z]+-[0-9]+::[0-9:.]+ ===/\11-Jan-2026::12:00:00.000000 ===/'
+}
+
 while IFS= read -r toml; do
   dir="$(dirname "$toml")"
   rel="${dir#"$ROOT"/}"
@@ -63,10 +69,10 @@ while IFS= read -r toml; do
       # Each line is `output-file|arguments`.
       while IFS='|' read -r outfile args; do
         [ -z "$outfile" ] && continue
-        (cd "$dir" && eval "gleam run --no-print-progress -- $args" 2>&1 < /dev/null) > "$dir/$outfile"
+        (cd "$dir" && eval "gleam run --no-print-progress -- $args" 2>&1 < /dev/null) | stable > "$dir/$outfile"
       done < "$dir/.capture"
     else
-      (cd "$dir" && gleam run --no-print-progress 2>&1 < /dev/null) > "$dir/output.txt"
+      (cd "$dir" && gleam run --no-print-progress 2>&1 < /dev/null) | stable > "$dir/output.txt"
     fi
   fi
   pass "$rel"

@@ -2,7 +2,7 @@ The answer is 42
 Counter: 15
 Sum of squares from 100,000 processes: 333338333350000
 the worker crashed, but we're still running
-=CRASH REPORT==== 5-Dec-2026::23:01:21.652194 ===
+=CRASH REPORT==== 1-Jan-2026::12:00:00.000000 ===
   crasher:
     initial call: monitoring:'-watch_a_crash/0-anonymous-0-'/0
     pid: <0.100085.0>
