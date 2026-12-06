@@ -78,7 +78,7 @@ What actually happened? The Gleam compiler translated your module into
 `build/dev/erlang/hello_beam/ebin/` for `.beam` files), started an Erlang
 virtual machine, and called `hello_beam:main()`. Your Gleam program is an
 Erlang program. That's why it can use everything the Erlang ecosystem has
-built over nearly 40 years, and why Chapter 13 is so exciting.
+built over 40 years, and why Chapter 13 is so exciting.
 
 <div class="box">
 

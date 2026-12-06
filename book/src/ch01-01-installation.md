@@ -4,6 +4,10 @@ Gleam needs two things: the `gleam` binary itself, and the Erlang runtime
 (the BEAM) to run what it compiles. `rebar3`, Erlang's build tool, is also
 worth installing because a few packages need it.
 
+The official [install page](https://gleam.run/install) has step-by-step
+instructions for every operating system and package manager. The short
+versions are below.
+
 ## macOS
 
 With [Homebrew](https://brew.sh):
@@ -17,8 +21,9 @@ $ brew install gleam erlang rebar3
 Most distributions package Erlang (`erlang` or `erlang-nox`). For Gleam
 itself, download the prebuilt binary for your platform from the
 [releases page](https://github.com/gleam-lang/gleam/releases), unpack it, and
-put `gleam` somewhere on your `PATH`. Package managers such as `asdf`,
-`mise`, Nix, and the Arch repositories also carry Gleam.
+put `gleam` somewhere on your `PATH`. Homebrew, `asdf`, `mise`, Nix, Snap
+(on Ubuntu), and the Arch, Alpine, Gentoo, openSUSE, and Void repositories
+also carry Gleam.
 
 ## Windows
 
@@ -27,6 +32,8 @@ With [Scoop](https://scoop.sh):
 ```console
 $ scoop install gleam erlang rebar3
 ```
+
+`winget` and `mise` work too.
 
 ## Check that it worked
 
@@ -49,10 +56,16 @@ editor that speaks the Language Server Protocol gets the full experience:
 errors as you type, type information on hover, go to definition, rename,
 autocomplete, formatting on save, and *code actions* that write code for you.
 
-- **VS Code**: install the official "Gleam" extension.
-- **Zed**: Gleam support is built in.
-- **Neovim**: point `nvim-lspconfig` at `gleam lsp` (it has a `gleam` preset).
+- **VS Code**: install the official "Gleam" extension. If it can't start
+  the language server, make sure `gleam` is on VS Code's `PATH`.
+- **Zed**: open a `.gleam` file and accept the prompt to install the Gleam
+  extension.
+- **Neovim**: `nvim-lspconfig` includes a `gleam` configuration. On Neovim
+  0.11+, add `vim.lsp.enable('gleam')` to your `init.lua`.
 - **Helix**: works out of the box once `gleam` is on your `PATH`.
+- **Anything else**: Emacs, JetBrains IDEs, Sublime Text, Vim, and Kakoune
+  all have instructions on the [install page](https://gleam.run/install).
+  Any editor with a Language Server Protocol client can run `gleam lsp`.
 
 Turn on **format on save**. Gleam has exactly one code style, enforced by
 `gleam format`, and you'll never think about indentation again.

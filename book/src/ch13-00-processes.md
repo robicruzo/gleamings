@@ -15,7 +15,8 @@ A **BEAM process** is neither. It's closer to a tiny independent computer
 that lives inside the virtual machine:
 
 - **It's cheap.** A new process starts with a few hundred words of memory
-  and takes about a microsecond to spawn. Running hundreds of thousands at
+  (327 words, about 2.6 KB, on a 64-bit machine) and takes a few
+  microseconds to spawn. Running hundreds of thousands at
   once is normal; millions is possible.
 - **It's isolated.** Each process has its own heap. No process can read or
   change another's memory. There is nothing to lock, because nothing is

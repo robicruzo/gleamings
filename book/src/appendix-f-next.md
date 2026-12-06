@@ -10,8 +10,8 @@ from using all that on problems you care about. Here are some directions.
 - **Rebuild something you've written in Python** in Gleam: a script, a data
   pipeline, a small web app. Translating forces you to rethink the design,
   which is the point.
-- **[Exercism's Gleam track](https://exercism.org/tracks/gleam)** has dozens
-  of exercises with mentoring.
+- **[Exercism's Gleam track](https://exercism.org/tracks/gleam)** has over
+  a hundred exercises, and volunteer mentors who review your solutions.
 - **[Advent of Code](https://adventofcode.com)** puzzles are a great fit for
   Gleam's pattern matching, recursion, and collections. The community shares
   solutions every December.

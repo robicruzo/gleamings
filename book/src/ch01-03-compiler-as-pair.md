@@ -88,8 +88,11 @@ a `todo`.
 **Code actions** in your editor write code for you. Put your cursor on an
 incomplete `case` and ask for code actions (Ctrl+. or Cmd+. in VS Code):
 "Add missing patterns" fills in every missing branch. Other actions add
-type annotations, add missing imports, fix labelled arguments, extract
-variables, and convert between pipes and nested calls.
+type annotations, add missing imports, fill in labels, extract variables,
+convert between pipes and nested calls, and even generate a JSON decoder
+from a type. The
+[language server reference](https://gleam.run/documentation/language-server-reference)
+lists them all.
 
 The loop looks like this:
 
